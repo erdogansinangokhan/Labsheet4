@@ -1,0 +1,20 @@
+1) Reference value checks
+   CRC-16 check value 0x29B1 and 1000 random comparisons with binascii.crc_hqx : OK
+   Internet checksum RFC 1071 example (0x220D)                                 : OK
+   sum(data)+checksum == 0xFFFF for 1000 random messages                       : OK
+   Parity bit of 0b111 = 1, of 0b11 = 0                                        : OK
+
+2) Detection experiment on DATA = TEMP=28.5;HUM=65;AIR=42;PRES=1013.2  (10000 trials each)
+   Control info sent by Client 1: {'PARITY': '0', 'CRC16': 'D9A8', 'CHECKSUM': '8BCD'}
+   Injection                                Parity Bit (even)    CRC-16 (CCITT-FALSE)       Internet Checksum
+   ----------------------------------------------------------------------------------------------------------
+   No Error                                             0.00%                   0.00%                   0.00%
+   Character Substitution                              51.69%                 100.00%                 100.00%
+   Multiple Bit Flips (random 2-5)                     50.18%                 100.00%                  99.03%
+   Multiple Bit Flips (exactly 2)                       0.00%                 100.00%                  97.60%
+   Multiple Bit Flips (exactly 3)                     100.00%                 100.00%                  99.66%
+   Multiple Bit Flips (exactly 4)                       0.00%                 100.00%                  99.68%
+   Burst Error (random 5-16 bits)                      50.19%                 100.00%                 100.00%
+   Burst Error (24 bits)                               49.85%                 100.00%                 100.00%
+
+All self-tests passed.

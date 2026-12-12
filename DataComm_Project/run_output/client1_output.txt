@@ -1,0 +1,139 @@
+[CLIENT 1] Connecting to Server 127.0.0.1:5005 ...
+[CLIENT 1] Connected. Local address 127.0.0.1:52382 -> Server 127.0.0.1:5005
+
+========================================================================
+[CLIENT 1] Packet #1
+========================================================================
+Sensor ID   : SENSOR01
+Sensor data : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2  (35 bytes)
+
+--- Parity Bit (even) (sender side) ---
+   Binary data       : 0101010001000101010011010101000000111101001100100011100000101110... (280 bits)
+   Number of 1s      : 124 (even)
+   Even parity bit   : 0  (total 1s incl. parity = 124, even)
+
+--- CRC-16 (CCITT-FALSE) (sender side) ---
+   Generator polynomial : x^16 + x^12 + x^5 + 1  -> 0x1021 (1 0001 0000 0010 0001)
+   Initial register     : 0xFFFF
+     byte  0 'T' 0x54 (01010100) -> register 0xFB81
+     byte  1 'E' 0x45 (01000101) -> register 0xC715
+     byte  2 'M' 0x4D (01001101) -> register 0x25C2
+     byte  3 'P' 0x50 (01010000) -> register 0xEC32
+     ... 31 more bytes processed ...
+   Final CRC-16 (remainder) : 0xD9A8  (1101100110101000)
+
+--- Internet Checksum (sender side) ---
+   Data split into 18 16-bit words (padded with 0x00)
+     word  0 0x5445 -> running sum 0x5445
+     word  1 0x4D50 -> running sum 0xA195
+     word  2 0x3D32 -> running sum 0xDEC7
+     word  3 0x382E -> running sum 0x16F6  (carry wrapped around)
+     ... 14 more words added ...
+   One's complement sum : 0x7432 (0111010000110010)
+   Checksum = ~sum      : 0x8BCD (1000101111001101)
+
+Sent packet : SENSOR01|TEMP=28.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+Packet size : 78 bytes (+4 byte length prefix)
+
+========================================================================
+[CLIENT 1] Packet #2
+========================================================================
+Sensor ID   : SENSOR01
+Sensor data : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2  (35 bytes)
+
+--- Parity Bit (even) (sender side) ---
+   Binary data       : 0101010001000101010011010101000000111101001100100011100000101110... (280 bits)
+   Number of 1s      : 124 (even)
+   Even parity bit   : 0  (total 1s incl. parity = 124, even)
+
+--- CRC-16 (CCITT-FALSE) (sender side) ---
+   Generator polynomial : x^16 + x^12 + x^5 + 1  -> 0x1021 (1 0001 0000 0010 0001)
+   Initial register     : 0xFFFF
+     byte  0 'T' 0x54 (01010100) -> register 0xFB81
+     byte  1 'E' 0x45 (01000101) -> register 0xC715
+     byte  2 'M' 0x4D (01001101) -> register 0x25C2
+     byte  3 'P' 0x50 (01010000) -> register 0xEC32
+     ... 31 more bytes processed ...
+   Final CRC-16 (remainder) : 0xD9A8  (1101100110101000)
+
+--- Internet Checksum (sender side) ---
+   Data split into 18 16-bit words (padded with 0x00)
+     word  0 0x5445 -> running sum 0x5445
+     word  1 0x4D50 -> running sum 0xA195
+     word  2 0x3D32 -> running sum 0xDEC7
+     word  3 0x382E -> running sum 0x16F6  (carry wrapped around)
+     ... 14 more words added ...
+   One's complement sum : 0x7432 (0111010000110010)
+   Checksum = ~sum      : 0x8BCD (1000101111001101)
+
+Sent packet : SENSOR01|TEMP=28.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+Packet size : 78 bytes (+4 byte length prefix)
+
+========================================================================
+[CLIENT 1] Packet #3
+========================================================================
+Sensor ID   : SENSOR01
+Sensor data : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2  (35 bytes)
+
+--- Parity Bit (even) (sender side) ---
+   Binary data       : 0101010001000101010011010101000000111101001100100011100000101110... (280 bits)
+   Number of 1s      : 124 (even)
+   Even parity bit   : 0  (total 1s incl. parity = 124, even)
+
+--- CRC-16 (CCITT-FALSE) (sender side) ---
+   Generator polynomial : x^16 + x^12 + x^5 + 1  -> 0x1021 (1 0001 0000 0010 0001)
+   Initial register     : 0xFFFF
+     byte  0 'T' 0x54 (01010100) -> register 0xFB81
+     byte  1 'E' 0x45 (01000101) -> register 0xC715
+     byte  2 'M' 0x4D (01001101) -> register 0x25C2
+     byte  3 'P' 0x50 (01010000) -> register 0xEC32
+     ... 31 more bytes processed ...
+   Final CRC-16 (remainder) : 0xD9A8  (1101100110101000)
+
+--- Internet Checksum (sender side) ---
+   Data split into 18 16-bit words (padded with 0x00)
+     word  0 0x5445 -> running sum 0x5445
+     word  1 0x4D50 -> running sum 0xA195
+     word  2 0x3D32 -> running sum 0xDEC7
+     word  3 0x382E -> running sum 0x16F6  (carry wrapped around)
+     ... 14 more words added ...
+   One's complement sum : 0x7432 (0111010000110010)
+   Checksum = ~sum      : 0x8BCD (1000101111001101)
+
+Sent packet : SENSOR01|TEMP=28.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+Packet size : 78 bytes (+4 byte length prefix)
+
+========================================================================
+[CLIENT 1] Packet #4
+========================================================================
+Sensor ID   : SENSOR01
+Sensor data : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2  (35 bytes)
+
+--- Parity Bit (even) (sender side) ---
+   Binary data       : 0101010001000101010011010101000000111101001100100011100000101110... (280 bits)
+   Number of 1s      : 124 (even)
+   Even parity bit   : 0  (total 1s incl. parity = 124, even)
+
+--- CRC-16 (CCITT-FALSE) (sender side) ---
+   Generator polynomial : x^16 + x^12 + x^5 + 1  -> 0x1021 (1 0001 0000 0010 0001)
+   Initial register     : 0xFFFF
+     byte  0 'T' 0x54 (01010100) -> register 0xFB81
+     byte  1 'E' 0x45 (01000101) -> register 0xC715
+     byte  2 'M' 0x4D (01001101) -> register 0x25C2
+     byte  3 'P' 0x50 (01010000) -> register 0xEC32
+     ... 31 more bytes processed ...
+   Final CRC-16 (remainder) : 0xD9A8  (1101100110101000)
+
+--- Internet Checksum (sender side) ---
+   Data split into 18 16-bit words (padded with 0x00)
+     word  0 0x5445 -> running sum 0x5445
+     word  1 0x4D50 -> running sum 0xA195
+     word  2 0x3D32 -> running sum 0xDEC7
+     word  3 0x382E -> running sum 0x16F6  (carry wrapped around)
+     ... 14 more words added ...
+   One's complement sum : 0x7432 (0111010000110010)
+   Checksum = ~sum      : 0x8BCD (1000101111001101)
+
+Sent packet : SENSOR01|TEMP=28.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+Packet size : 78 bytes (+4 byte length prefix)
+[CLIENT 1] Connection closed.

@@ -1,0 +1,55 @@
+
+[SERVER] Started 2026-12-12 21:21:23
+[SERVER] Waiting for Client 2 (monitor) on port 5006 ...
+[SERVER] Client 2 connected from 127.0.0.1:39280
+[SERVER] Waiting for Client 1 (sensor) on port 5005 ...
+[SERVER] Client 1 connected from 127.0.0.1:52382
+
+========================================================================
+[SERVER] Packet #1 received from 127.0.0.1:52382
+========================================================================
+Sensor ID            : SENSOR01
+Original DATA        : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2
+Control info (C1)    : PARITY:0;CRC16:D9A8;CHECKSUM:8BCD  (NOT modified)
+Error type           : No Error
+Operation            : No Error - data forwarded unchanged
+Corrupted DATA       : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2
+Forwarded to Client 2: SENSOR01|TEMP=28.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+
+========================================================================
+[SERVER] Packet #2 received from 127.0.0.1:52382
+========================================================================
+Sensor ID            : SENSOR01
+Original DATA        : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2
+Control info (C1)    : PARITY:0;CRC16:D9A8;CHECKSUM:8BCD  (NOT modified)
+Error type           : Character Substitution
+Operation            : Character Substitution at index 5: '2' -> '6' (0x32 00110010 -> 0x36 00110110, 1 bit(s) differ)
+Corrupted DATA       : TEMP=68.5;HUM=65;AIR=42;PRES=1013.2
+                            ^                             
+Forwarded to Client 2: SENSOR01|TEMP=68.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+
+========================================================================
+[SERVER] Packet #3 received from 127.0.0.1:52382
+========================================================================
+Sensor ID            : SENSOR01
+Original DATA        : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2
+Control info (C1)    : PARITY:0;CRC16:D9A8;CHECKSUM:8BCD  (NOT modified)
+Error type           : Multiple Bit Flips
+Operation            : Multiple Bit Flips: 2 bits flipped at positions [18, 133] (bytes [2, 16])
+Corrupted DATA       : TEmP=28.5;HUM=65?AIR=42;PRES=1013.2
+                         ^             ^                  
+Forwarded to Client 2: SENSOR01|TEmP=28.5;HUM=65?AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+
+========================================================================
+[SERVER] Packet #4 received from 127.0.0.1:52382
+========================================================================
+Sensor ID            : SENSOR01
+Original DATA        : TEMP=28.5;HUM=65;AIR=42;PRES=1013.2
+Control info (C1)    : PARITY:0;CRC16:D9A8;CHECKSUM:8BCD  (NOT modified)
+Error type           : Burst Error
+Operation            : Burst Error: burst length 12 bits, bits 0..11 (bytes 0..1), 7 bit(s) inside the burst flipped
+Corrupted DATA       : \x93\xd5MP=28.5;HUM=65;AIR=42;PRES=1013.2
+                       ^^                                 
+Forwarded to Client 2: SENSOR01|\x93\xd5MP=28.5;HUM=65;AIR=42;PRES=1013.2|PARITY:0;CRC16:D9A8;CHECKSUM:8BCD
+[SERVER] Client 1 disconnected.
+[SERVER] Waiting for Client 1 (sensor) on port 5005 ...
